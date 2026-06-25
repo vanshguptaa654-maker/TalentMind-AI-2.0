@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>TalentMind AI 2.0</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+  <div class="app-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+      <div class="logo">
+        <h2>🚀 TalentMind</h2>
+        <span>AI Recruiter</span>
+      </div>
+
+      <nav>
+
+        <a href="#dashboard">Dashboard</a>
+
+        <a href="#job-section">Job Analysis</a>
+
+        <a href="#upload-section">Resume Upload</a>
+
+        <a href="#candidate-section">Candidates</a>
+
+        <a href="#ranking-section">Ranking</a>
+
+        <a href="#chat-section">AI Recruiter</a>
+
+        <a href="#report-section">Reports</a>
+
+      </nav>
+
+    </aside>
+
+    <!-- MAIN -->
+
+    <main class="main-content">
+
+      <!-- HERO -->
+
+      <section class="hero">
+
+        <div>
+          <h1>TalentMind AI 2.0</h1>
+
+          <p>
+            AI-Powered Talent Discovery,
+            Candidate Intelligence &
+            Smart Recruitment Platform
+          </p>
+        </div>
+
+      </section>
+
+      <!-- STATS -->
+
+      <section
+        class="stats-grid"
+        id="dashboard"
+      >
+
+        <div class="stat-card">
+          <h3>Total Candidates</h3>
+          <span id="totalCandidates">0</span>
+        </div>
+
+        <div class="stat-card">
+          <h3>Top Score</h3>
+          <span id="topScore">0</span>
+        </div>
+
+        <div class="stat-card">
+          <h3>Hidden Gems</h3>
+          <span id="hiddenGems">0</span>
+        </div>
+
+        <div class="stat-card">
+          <h3>Average Match</h3>
+          <span id="avgScore">0%</span>
+        </div>
+
+      </section>
+
+      <!-- JOB DESCRIPTION -->
+
+      <section
+        class="card"
+        id="job-section"
+      >
+
+        <div class="section-header">
+          <h2>📄 Job Description Analyzer</h2>
+        </div>
+
+        <textarea
+          id="jobDescription"
+          placeholder="Paste Job Description Here..."
+        ></textarea>
+
+        <button
+          id="analyzeJDBtn"
+          class="primary-btn"
+        >
+          Analyze Job Description
+        </button>
+
+      </section>
+
+      <!-- UPLOAD -->
+
+      <section
+        class="card"
+        id="upload-section"
+      >
+
+        <div class="section-header">
+          <h2>📂 Upload Candidate Resumes</h2>
+        </div>
+
+        <div class="upload-box">
+
+          <input
+            type="file"
+            id="resumeFiles"
+            multiple
+            accept=".pdf,.docx,.png,.jpg,.jpeg"
+          >
+
+          <p>
+            Upload PDF, DOCX, PNG, JPG resumes
+          </p>
+
+        </div>
+
+        <button
+          id="uploadBtn"
+          class="primary-btn"
+        >
+          Analyze Uploaded Resumes
+        </button>
+
+        <div id="uploadStatus"></div>
+
+      </section>
+
+      <!-- CANDIDATES -->
+
+      <section
+        class="card"
+        id="candidate-section"
+      >
+
+        <div class="section-header">
+          <h2>👨‍💼 Candidate Pool</h2>
+        </div>
+
+        <div
+          id="candidateList"
+          class="candidate-grid"
+        ></div>
+
+      </section>
+
+      <!-- RANKING -->
+
+      <section
+        class="card"
+        id="ranking-section"
+      >
+
+        <div class="section-header">
+
+          <h2>🏆 Candidate Rankings</h2>
+
+          <button
+            id="rankBtn"
+            class="primary-btn"
+          >
+            Rank Candidates
+          </button>
+
+        </div>
+
+        <div id="rankingResult"></div>
+
+      </section>
+
+      <!-- SHORTLIST -->
+
+      <section class="card">
+
+        <div class="section-header">
+
+          <h2>⭐ Smart Shortlist</h2>
+
+          <button
+            id="shortlistBtn"
+            class="primary-btn"
+          >
+            Generate Top 5
+          </button>
+
+        </div>
+
+        <div id="shortlistResult"></div>
+
+      </section>
+
+      <!-- AI CHAT -->
+
+      <section
+        class="card"
+        id="chat-section"
+      >
+
+        <div class="section-header">
+          <h2>🤖 TalentMind Recruiter Copilot</h2>
+        </div>
+
+        <div class="chat-container">
+
+          <input
+            type="text"
+            id="chatQuestion"
+            placeholder="Why is Vansh ranked #1?"
+          >
+
+          <button
+            id="askAIBtn"
+            class="primary-btn"
+          >
+            Ask AI
+          </button>
+
+        </div>
+
+        <div id="chatResponse"></div>
+
+      </section>
+
+      <!-- COMPARISON -->
+
+      <section class="card">
+
+        <div class="section-header">
+          <h2>⚖️ Candidate Comparison</h2>
+        </div>
+
+        <div class="compare-box">
+
+          <input
+            type="text"
+            id="candidateA"
+            placeholder="Candidate A"
+          >
+
+          <input
+            type="text"
+            id="candidateB"
+            placeholder="Candidate B"
+          >
+
+          <button
+            id="compareBtn"
+            class="primary-btn"
+          >
+            Compare
+          </button>
+
+        </div>
+
+        <div id="compareResult"></div>
+
+      </section>
+
+      <!-- TEAM ANALYSIS -->
+
+      <section class="card">
+
+        <div class="section-header">
+
+          <h2>👥 Team Match Analysis</h2>
+
+          <button
+            id="teamBtn"
+            class="primary-btn"
+          >
+            Build Best Team
+          </button>
+
+        </div>
+
+        <div id="teamResult"></div>
+
+      </section>
+
+      <!-- REPORT -->
+
+      <section
+        class="card"
+        id="report-section"
+      >
+
+        <div class="section-header">
+
+          <h2>📊 Hiring Report</h2>
+
+          <button
+            id="reportBtn"
+            class="primary-btn"
+          >
+            Generate Report
+          </button>
+
+        </div>
+
+        <div id="reportResult"></div>
+
+      </section>
+
+      <!-- CHART -->
+
+      <section class="card">
+
+        <div class="section-header">
+          <h2>📈 Candidate Analytics</h2>
+        </div>
+
+        <canvas id="scoreChart"></canvas>
+
+      </section>
+
+      <!-- FOOTER -->
+
+      <footer>
+
+        <p>
+          TalentMind AI 2.0 • Hackathon Edition
+        </p>
+
+      </footer>
+
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+
+</body>
+
+</html>
